@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { parseArgs } from "node:util";
@@ -119,7 +120,7 @@ export async function run(argv: string[], env: Record<string, string | undefined
         profile_id: await profileId(), content: text, media, ...(values["media-url"]?.length ? { media_urls: values["media-url"] } : {}),
         platforms: to.map((platform) => ({ platform, ...(values.account ? { account_id: values.account } : {}) })),
         ...(values.schedule ? { scheduled_at: new Date(values.schedule).toISOString() } : {}),
-        idempotency_key: values.key ?? crypto.randomUUID(),
+        idempotency_key: values.key ?? randomUUID(),
       } as never)) as unknown as PostView;
       print(created, () => describePost(created) + `\nCheck later: apiwings post get ${created.id}`);
     } else {
