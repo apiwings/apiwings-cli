@@ -1,0 +1,54 @@
+{
+  "name": "@apiwings/cli",
+  "version": "0.1.1",
+  "description": "Command line for APIWings: publish to several networks from the terminal or an agent",
+  "keywords": [
+    "apiwings",
+    "social media",
+    "publishing",
+    "cli",
+    "ai agents"
+  ],
+  "license": "MIT",
+  "author": "LV Tech Labs, S.L.U. (APIWings) <support@apiwings.com>",
+  "homepage": "https://apiwings.com/docs",
+  "bugs": {
+    "url": "https://github.com/apiwings/apiwings-cli/issues",
+    "email": "support@apiwings.com"
+  },
+  "type": "module",
+  "bin": {
+    "apiwings": "dist/index.js"
+  },
+  "main": "dist/cli.js",
+  "types": "dist/cli.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@apiwings/sdk": "^0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apiwings/apiwings-cli.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}
